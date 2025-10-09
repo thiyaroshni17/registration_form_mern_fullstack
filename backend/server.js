@@ -1,0 +1,25 @@
+const express = require('express')
+const cors = require('cors')
+const cookieparser = require('cookie-parser')
+const { connection } = require('./database/db')
+const Router = require('./routes/userroutes')
+const getRouter = require('./routes/getroutes')
+require('dotenv').config()
+
+const app = express()
+PORT= process.env.PORT || 4000
+
+
+app.use(express.json())
+app.use(cors({origin: [process.env.FRONTEND_URL] , credentials:true}))
+app.use(cookieparser())
+app.use('/',Router)
+app.use('/',getRouter)
+app.use('/',(req,res)=>{
+    res.send("hello")
+})
+connection()
+
+app.listen(PORT,()=>{
+    console.log(`server is running on port ${PORT}`)
+})
