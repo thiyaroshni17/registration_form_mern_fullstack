@@ -24,7 +24,7 @@ const Login = () => {
       e.preventDefault();
       axios.defaults.withCredentials = true
     if(state === "signup"){
-      const {data} = await axios.post(backendurl + "/reg",{Name,email,password})
+      const {data} = await axios.post(backendurl + "/reg",{Name,email,password})  
       if(data.success){
         setisloggedin(true)
         getuserdata()
